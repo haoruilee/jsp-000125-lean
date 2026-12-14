@@ -1,0 +1,24 @@
+name = "jsp-000125-lean"
+version = "1.0.0"
+defaultTargets = ["JSP000125"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+warn.sorry = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "OAI"
+
+[[lean_lib]]
+name = "JSP000125"
+
+[[lean_lib]]
+name = "verification"
+globs = ["verification.*"]
