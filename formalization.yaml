@@ -1,0 +1,62 @@
+version: v0.4
+project:
+  name: 'JSP-000125: Sharp Exponential Asymptotics for Abelian Covers of Groups with Bounded Noncommutativity
+    (Erdős #117)'
+  description: 'Unconditional, CFSG-free Lean 4 formalization of Guillaume Lecomte''s sharp asymptotic
+    theorem (arXiv:2608.20507v1) for Erdős Problem #117 (JSP-000125): log_2 h(n) = n/2 + O(sqrt(n) (log_2(n+2))^3)
+    and h(n)^{1/n} -> sqrt(2) across all groups in any universe u, together with IsLeast minimality and
+    Heisenberg extraspecial lower bounds.'
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.GR
+  - math.CO
+  msc2020:
+  - 20D60
+  - 20F24
+  - 68V20
+sources:
+- title: Sharp Asymptotics for Abelian Covers of Groups with Bounded Noncommutativity
+  authors:
+  - Guillaume Lecomte
+  type: paper
+  location: https://arxiv.org/abs/2608.20507
+  relationship: formalizes
+  note: arXiv:2608.20507v1 (August 2026), Theorem 2.2 (CFSG-free sharp asymptotic and exact sqrt(2) base).
+- title: The number of pairwise non-commuting elements and the index of the centre in a finite group
+  authors:
+  - László Pyber
+  type: paper
+  location: https://doi.org/10.1112/jlms/s2-35.2.287
+  relationship: background
+  note: J. London Math. Soc. (2) 35 (1987), 287-295.
+status:
+  scope: Complete unconditional CFSG-free proof of log_2 h(n) = n/2 + O(sqrt(n)(log_2(n+2))^3) and h(n)^{1/n}
+    -> sqrt(2) over all groups in all universes.
+  proof_commit: ca62cb920c4a51497adeec564af638ab44616fb9
+  toolchain: leanprover/lean4:v4.34.1
+  target_theorems:
+  - JSP000125.erdos_117_sharp_asymptotic
+  - JSP000125.erdos_117_root_limit
+  - JSP000125.erdos117H_isLeast
+  - JSP000125.erdos117H_lower_bound
+  - JSP000125.erdos117H_univ_eq
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: Directed, reviewed, and verified by @haoruilee; all target theorems are kernel-checked
+      with zero sorry, zero custom axioms, and zero native_decide.
+review:
+  status: Pre-submission mechanical verification completed (lean-verify audit.py, --trust=0, standard
+    axioms only); independent maintainer review pending.
